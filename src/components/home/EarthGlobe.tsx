@@ -366,10 +366,7 @@ function RealisticEarthScene({
       {/* 2. Dotted Matrix Sci-Fi Sphere */}
       <DottedGlobeMatrix radius={RADIUS} />
 
-      {/* 3. Outer Atmosphere Glow */}
-      <AtmosphereGlow radius={RADIUS} />
-
-      {/* 4. Global Hub Markers */}
+      {/* 3. Global Hub Markers */}
       {TECH_HUBS.map((hub) => (
         <HubMarker
           key={hub.name}

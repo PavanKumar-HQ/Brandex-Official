@@ -346,7 +346,7 @@ export const ProjectsPage: React.FC = () => {
                 setPrVerificationResult(null);
                 setPrUrl('');
               }}
-              className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2 active:scale-95"
+              className="px-5 py-2.5 rounded-xl bg-[#475fd1] hover:bg-[#374bb3] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2 active:scale-95"
             >
               <GitPullRequest className="w-4 h-4" />
               <span>Submit Merged PR Claim</span>

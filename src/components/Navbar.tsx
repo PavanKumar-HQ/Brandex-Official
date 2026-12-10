@@ -36,6 +36,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: "Home", href: "/", sectionId: "hero" },
   { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Community", href: "/community", hasDropdown: "community" },
   { label: "Education", href: "/education", hasDropdown: "education" },
@@ -251,6 +252,7 @@ export default function Navbar() {
 
   const isItemActive = (item: NavItem) => {
     if (item.href === "/services" && pathname.startsWith("/services")) return true;
+    if (item.href === "/products" && pathname.startsWith("/products")) return true;
     if (item.href === "/case-studies" && pathname.startsWith("/case-studies")) return true;
     if (item.href === "/community" && pathname.startsWith("/community")) return true;
     if (item.href === "/education" && pathname.startsWith("/education")) return true;
@@ -266,10 +268,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 pt-[env(safe-area-inset-top,0px)] ${scrolled || activeDropdown || pathname !== "/"
-          ? "liquid-glass border-b border-slate-200/70 bg-white/95 dark:bg-slate-950/95 py-2.5 backdrop-blur-xl shadow-2xs"
-          : "bg-transparent py-3 sm:py-3.5"
-        }`}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] pb-3 sm:pt-[calc(env(safe-area-inset-top,0px)+0.875rem)] sm:pb-3.5"
       onMouseLeave={handleMouseLeave}
     >
       <div className="w-full max-w-[1720px] mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-16 relative flex-nowrap">

@@ -1,24 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Compass,
-  FileText,
-  Rocket,
   CheckCircle2,
   ArrowRight,
-  ShieldCheck,
-  Zap,
-  ExternalLink,
+  ChevronRight,
   Layers,
-  Database,
-  CalendarDays,
-  CreditCard,
-  Building2,
-  Users,
-  Code2,
-  Sliders,
-  ChevronDown
+  Zap,
+  ShieldCheck,
+  Rocket,
+  ExternalLink,
+  CalendarDays
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEOTags from "@/components/SEOTags";
@@ -128,6 +120,16 @@ export default function Products() {
     return p.pricing.type === activeTab;
   });
 
+  const [selectedId, setSelectedId] = useState<string>(softwareProducts[0].id);
+
+  useEffect(() => {
+    if (!filteredProducts.some((p) => p.id === selectedId) && filteredProducts.length > 0) {
+      setSelectedId(filteredProducts[0].id);
+    }
+  }, [activeTab, filteredProducts, selectedId]);
+
+  const product = filteredProducts.find((p) => p.id === selectedId) || filteredProducts[0];
+
   return (
     <article className="min-h-screen bg-background text-foreground">
       {/* ── SEO Metadata & Rich Structured Data ── */}
@@ -210,81 +212,122 @@ export default function Products() {
         </div>
       </header>
 
-      {/* ── Main Products Grid (For Sale) ── */}
-      <section className="py-14 lg:py-20 bg-background relative">
-        <div className="container mx-auto px-6">
-          <div className="space-y-16">
-            {filteredProducts.map((product) => (
-              <div
+      {/* ── Main Products Explorer (Compact Selector + Balanced 50/50 Stage) ── */}
+      <section className="py-8 lg:py-12 bg-background relative">
+        <div className="container mx-auto px-4 sm:px-6">
+          {/* Compact Product Switcher Bar (Works cleanly for 2 or 20+ products) */}
+          <div className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6 border-b border-border/60 scrollbar-none">
+            {filteredProducts.map((p, idx) => {
+              const selected = p.id === product?.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setSelectedId(p.id)}
+                  aria-pressed={selected}
+                  className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                    selected
+                      ? "bg-[#475fd1] text-white border-[#475fd1] shadow-sm"
+                      : "bg-card text-foreground border-border/80 hover:border-[#475fd1]/50 hover:bg-secondary/50"
+                  }`}
+                >
+                  <span className={`font-mono text-[11px] ${selected ? "text-white/80" : "text-muted-foreground"}`}>
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span>{p.title.replace("Brandex ", "")}</span>
+                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                    selected ? "bg-white/20 text-white" : "bg-secondary text-muted-foreground"
+                  }`}>
+                    {p.pricing.discountPrice}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Balanced 50/50 Product Stage */}
+          {product && (
+            <AnimatePresence mode="wait">
+              <motion.div
                 key={product.id}
-                className="bg-card border border-border/70 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl relative overflow-hidden transition-all duration-300 hover:border-accent/40"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="bg-card border border-border/80 rounded-2xl p-5 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden"
               >
-                {/* Popular Ribbon if applicable */}
                 {product.popular && (
-                  <div className="absolute top-0 right-0">
-                    <span className="inline-block bg-accent text-accent-foreground font-bold text-[10px] uppercase tracking-widest px-4 py-1.5 rounded-bl-xl shadow-md">
+                  <div className="absolute top-0 right-0 z-10">
+                    <span className="inline-block bg-[#475fd1] text-white font-bold text-[10px] uppercase tracking-widest px-3.5 py-1 rounded-bl-xl">
                       Flagship Product
                     </span>
                   </div>
                 )}
 
-                <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                  {/* Left Column: Product Details & Pricing */}
-                  <div className="lg:col-span-6 space-y-6">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="text-xs font-bold text-accent uppercase tracking-wider px-3 py-1 bg-accent/10 rounded-full border border-accent/20">
+                <div className="grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                  {/* Left: Product Preview */}
+                  <div className="lg:col-span-6">
+                    <Link
+                      to={product.productUrl}
+                      className="block rounded-xl overflow-hidden border border-border/70 bg-secondary group"
+                    >
+                      <div className="aspect-[16/10] w-full overflow-hidden">
+                        <img
+                          src={product.heroImage}
+                          alt={product.title}
+                          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                          loading="lazy"
+                        />
+                      </div>
+                    </Link>
+                  </div>
+
+                  {/* Right: Details, Pricing & Actions */}
+                  <div className="lg:col-span-6 space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-bold text-[#475fd1] uppercase tracking-wider px-3 py-1 bg-[#475fd1]/10 rounded-full border border-[#475fd1]/20">
                         {product.badge}
                       </span>
-                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
                         {product.pricing.offerLabel}
                       </span>
                     </div>
 
-                    <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground leading-tight">
-                      <Link to={product.productUrl} className="hover:text-accent transition-colors">
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-tight">
+                      <Link to={product.productUrl} className="hover:text-[#475fd1] transition-colors">
                         {product.title}
                       </Link>
                     </h2>
 
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                       {product.description}
                     </p>
 
-                    {/* Pricing Box */}
-                    <div className="p-5 rounded-2xl bg-secondary/40 border border-border/70 shadow-sm">
-                      <div className="flex flex-wrap items-baseline gap-3">
-                        <span className="text-lg sm:text-xl font-bold text-muted-foreground/60 line-through">
-                          {product.pricing.regularPrice}
-                        </span>
-                        <span className="font-display text-3xl sm:text-4xl font-extrabold text-foreground">
-                          {product.pricing.discountPrice}
-                        </span>
-                        <span className="text-accent font-semibold text-sm">
-                          {product.pricing.cadence}
-                        </span>
-                      </div>
-                      <p className="text-xs font-medium text-emerald-500 mt-1">
+                    <div className="flex flex-wrap items-baseline gap-2.5 py-2 border-y border-border/60">
+                      <span className="text-base font-bold text-muted-foreground/60 line-through">
+                        {product.pricing.regularPrice}
+                      </span>
+                      <span className="font-display text-2xl sm:text-3xl font-extrabold text-foreground">
+                        {product.pricing.discountPrice}
+                      </span>
+                      <span className="text-[#475fd1] font-semibold text-sm">
+                        {product.pricing.cadence}
+                      </span>
+                      <span className="text-xs font-medium text-emerald-600 ml-auto">
                         {product.pricing.savings}
-                      </p>
+                      </span>
                     </div>
 
-                    {/* Key Highlights */}
-                    <div className="space-y-2.5 pt-1">
-                      <p className="text-xs font-bold uppercase tracking-wider text-foreground">
-                        Key Features Included:
-                      </p>
-                      <ul className="space-y-2">
-                        {product.highlights.map((h, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/85 leading-relaxed">
-                            <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    <ul className="space-y-1.5">
+                      {product.highlights.slice(0, 4).map((h, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-foreground/85 leading-relaxed">
+                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0 mt-0.5" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                    {/* CTAs */}
-                    <div className="flex flex-wrap items-center gap-3.5 pt-3">
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
                       <Button
                         onClick={() =>
                           openCheckout({
@@ -298,7 +341,7 @@ export default function Products() {
                           })
                         }
                         size="lg"
-                        className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg shadow-accent/20 font-semibold text-sm px-7 h-12 cursor-pointer"
+                        className="bg-[#475fd1] text-white hover:bg-[#374bb3] font-semibold text-sm px-6 h-11 cursor-pointer"
                       >
                         {product.pricing.ctaText} <ArrowRight size={15} className="ml-1.5" />
                       </Button>
@@ -306,56 +349,26 @@ export default function Products() {
                       <Button
                         asChild
                         size="lg"
-                        className="border-2 border-border/80 bg-card text-foreground hover:bg-accent hover:text-white hover:border-accent text-sm font-semibold h-12 px-6 shadow-sm transition-all duration-200 cursor-pointer"
+                        className="border border-border bg-card text-foreground hover:bg-secondary text-sm font-semibold h-11 px-5 cursor-pointer"
                       >
                         <Link to={product.productUrl}>
-                          View Full Product Details
+                          View Details
                         </Link>
                       </Button>
 
                       <button
                         onClick={() => openBooking()}
-                        className="text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center gap-1.5 underline underline-offset-4 py-2"
+                        className="text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center gap-1.5 underline underline-offset-4 py-2 cursor-pointer"
                       >
-                        <CalendarDays size={14} className="text-accent" />
-                        Book Live Product Demo
+                        <CalendarDays size={14} className="text-[#475fd1]" />
+                        Book Demo
                       </button>
                     </div>
                   </div>
-
-                  {/* Right Column: Live Mockup / Browser Preview */}
-                  <div className="lg:col-span-6">
-                    <Link
-                      to={product.productUrl}
-                      className="block group relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl bg-card transition-all duration-300 hover:border-accent/40"
-                    >
-                      <div className="absolute top-0 left-0 right-0 h-7 bg-background/95 backdrop-blur border-b border-border/50 flex items-center px-3.5 gap-1.5 z-10">
-                        <div className="w-2.5 h-2.5 rounded-full bg-destructive/60" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-                        <span className="ml-2 text-[11px] font-mono text-muted-foreground">
-                          app.brandex.co.in/{product.id}
-                        </span>
-                      </div>
-
-                      <img
-                        src={product.heroImage}
-                        alt={`${product.title} Dashboard Interface`}
-                        className="w-full h-auto object-cover pt-7 transition-transform duration-500 group-hover:scale-[1.02]"
-                        loading="eager"
-                      />
-
-                      <div className="absolute inset-0 bg-primary/80 backdrop-blur-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <span className="bg-accent text-accent-foreground px-5 py-2.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-1.5">
-                          Explore {product.title.split(" ")[1]} Features <ArrowRight size={13} />
-                        </span>
-                      </div>
-                    </Link>
-                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              </motion.div>
+            </AnimatePresence>
+          )}
         </div>
       </section>
 
