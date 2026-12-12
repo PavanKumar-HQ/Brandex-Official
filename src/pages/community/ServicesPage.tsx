@@ -335,7 +335,7 @@ export const ServicesPage: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-2xl sm:text-3xl font-bold text-violet-600 dark:text-violet-400">
+                <span className="font-mono text-2xl sm:text-3xl font-bold text-[#4f47e6] dark:text-violet-400">
                   {bookingReceipt.id}
                 </span>
                 <button
@@ -355,7 +355,7 @@ export const ServicesPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-slate-400 block font-medium">Target Timeline:</span>
-                  <span className="font-bold text-violet-600 dark:text-violet-400 mt-0.5 block">{timeline}</span>
+                  <span className="font-bold text-[#4f47e6] dark:text-violet-400 mt-0.5 block">{timeline}</span>
                 </div>
               </div>
             </div>
@@ -371,7 +371,7 @@ export const ServicesPage: React.FC = () => {
             <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
               <NavLink
                 to={`/status?id=${bookingReceipt.id}`}
-                className="w-full sm:w-auto px-6 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2 border border-violet-700"
+                className="w-full sm:w-auto px-6 py-3 bg-[#4f47e6] hover:bg-[#4338ca] text-white rounded-xl text-xs font-bold shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2 border border-violet-700"
               >
                 <span>Track Status in Real-Time</span>
                 <ArrowRight className="w-4 h-4" />

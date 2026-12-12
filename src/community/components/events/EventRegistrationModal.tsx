@@ -227,7 +227,7 @@ export const EventRegistrationModal: React.FC<EventRegistrationModalProps> = ({
                       setCopiedId(true);
                       setTimeout(() => setCopiedId(false), 2000);
                     }}
-                    className="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
+                    className="text-xs font-semibold text-[#4f47e6] dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
                   >
                     {copiedId ? (
                       <>
@@ -260,7 +260,7 @@ export const EventRegistrationModal: React.FC<EventRegistrationModalProps> = ({
               <NavLink
                 to={`/status?id=${applicationId}`}
                 onClick={handleReset}
-                className="btn-primary w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 shadow-md bg-violet-600 hover:bg-violet-700"
+                className="btn-primary w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 shadow-md bg-[#4f47e6] hover:bg-[#4338ca]"
               >
                 <span>Track Application Status</span>
                 <ArrowRight className="w-3.5 h-3.5" />

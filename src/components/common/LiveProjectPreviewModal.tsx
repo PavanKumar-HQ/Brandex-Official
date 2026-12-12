@@ -106,7 +106,7 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
         <div className="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50 flex flex-wrap items-center justify-between gap-3 shrink-0">
           {/* Left: Project title & Live Badge */}
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-violet-600/10 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#4f47e6]/10 dark:bg-violet-500/20 text-[#4f47e6] dark:text-violet-400 flex items-center justify-center font-bold text-xs shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -139,7 +139,7 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
               onClick={() => setDeviceMode('desktop')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 deviceMode === 'desktop'
-                  ? 'bg-white dark:bg-slate-700 text-violet-600 dark:text-violet-300 shadow-xs'
+                  ? 'bg-white dark:bg-slate-700 text-[#4f47e6] dark:text-violet-300 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
               title="Desktop viewport (100%)"
@@ -151,7 +151,7 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
               onClick={() => setDeviceMode('tablet')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 deviceMode === 'tablet'
-                  ? 'bg-white dark:bg-slate-700 text-violet-600 dark:text-violet-300 shadow-xs'
+                  ? 'bg-white dark:bg-slate-700 text-[#4f47e6] dark:text-violet-300 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
               title="Tablet viewport (768px)"
@@ -163,7 +163,7 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
               onClick={() => setDeviceMode('mobile')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 deviceMode === 'mobile'
-                  ? 'bg-white dark:bg-slate-700 text-violet-600 dark:text-violet-300 shadow-xs'
+                  ? 'bg-white dark:bg-slate-700 text-[#4f47e6] dark:text-violet-300 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
               title="Mobile viewport (375px)"
@@ -180,14 +180,14 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
               className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               title="Reload preview"
             >
-              <RotateCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-violet-600' : ''}`} />
+              <RotateCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-[#4f47e6]' : ''}`} />
             </button>
 
             <a
               href={resolvedUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-xs transition-all active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#4f47e6] hover:bg-[#4338ca] text-white text-xs font-bold shadow-xs transition-all active:scale-95"
             >
               <span>Launch Site</span>
               <ExternalLink className="w-3 h-3" />
@@ -220,7 +220,7 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-violet-600 dark:text-slate-400 dark:hover:text-violet-400"
+              className="hidden md:inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-[#4f47e6] dark:text-slate-400 dark:hover:text-violet-400"
             >
               <Code2 className="w-3.5 h-3.5" />
               <span>Source Repo</span>
@@ -234,7 +234,7 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
           {isLoading && (
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-900/20 backdrop-blur-xs pointer-events-none">
               <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-200 dark:border-slate-800">
-                <RotateCw className="w-5 h-5 text-violet-600 animate-spin" />
+                <RotateCw className="w-5 h-5 text-[#4f47e6] animate-spin" />
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Streaming live interactive environment...
                 </span>
@@ -276,7 +276,7 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
               {isExternal && (
                 <div className="absolute bottom-3 left-3 right-3 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 rounded-xl shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                    <ShieldCheck className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-[#4f47e6] dark:text-violet-400 shrink-0" />
                     <span>
                       External production site. If frame is restricted by browser security policies, use direct launch.
                     </span>
@@ -285,7 +285,7 @@ export const LiveProjectPreviewModal: React.FC<LiveProjectPreviewModalProps> = (
                     href={resolvedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-lg shrink-0 transition-colors shadow-2xs"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#4f47e6] hover:bg-[#4338ca] text-white font-bold rounded-lg shrink-0 transition-colors shadow-2xs"
                   >
                     <span>Launch in Dedicated Window</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

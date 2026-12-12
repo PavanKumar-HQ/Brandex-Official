@@ -130,7 +130,7 @@ export const BlueprintDownloadModal: React.FC = () => {
                 <span className="text-emerald-600 dark:text-emerald-400 font-semibold font-sans">Live in Database Queue</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-base font-bold text-violet-600 dark:text-violet-400 select-all">
+                <span className="font-mono text-base font-bold text-[#4f47e6] dark:text-violet-400 select-all">
                   {appId}
                 </span>
                 <button
@@ -156,7 +156,7 @@ export const BlueprintDownloadModal: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDownloadNow}
-                className="w-full py-3 bg-violet-600 hover:bg-violet-700 active:scale-98 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 bg-[#4f47e6] hover:bg-[#4338ca] active:scale-98 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Blueprint File</span>

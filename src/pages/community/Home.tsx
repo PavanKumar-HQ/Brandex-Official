@@ -169,7 +169,7 @@ export const Home: React.FC = () => {
           {/* Right Column: Hero Visual Showcase */}
           <div className="lg:col-span-6 flex items-center justify-center">
             <div className="relative w-full overflow-hidden rounded-xl sm:rounded-2xl shadow-xs">
-              <div className="absolute inset-0 bg-violet-600/15 mix-blend-color z-20 pointer-events-none" />
+              <div className="absolute inset-0 bg-[#4f47e6]/15 mix-blend-color z-20 pointer-events-none" />
               <img
                 src="/geniusphere-collab-indigo.webp"
                 alt="Geniusphere School Coding Workshop"
@@ -563,7 +563,7 @@ export const Home: React.FC = () => {
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-2.5">
                   <div className="w-8 h-8 rounded-full bg-indigo-600 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white shadow-2xs">PK</div>
-                  <div className="w-8 h-8 rounded-full bg-violet-600 border-2 border-white flex items-center justify-center text-[9px] font-bold text-white shadow-2xs">SN</div>
+                  <div className="w-8 h-8 rounded-full bg-[#4f47e6] border-2 border-white flex items-center justify-center text-[9px] font-bold text-white shadow-2xs">SN</div>
                   <div className="w-8 h-8 rounded-full bg-indigo-50 border-2 border-white flex items-center justify-center text-xs font-bold text-indigo-600 shadow-2xs">+</div>
                 </div>
                 <div className="text-xs">

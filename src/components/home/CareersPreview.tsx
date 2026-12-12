@@ -12,7 +12,7 @@ const featuredOpportunities = [
     location: "Bangalore / Hybrid",
     type: "Full-Time / Contract",
     icon: Code2,
-    badgeColor: "bg-[#475fd1]/10 text-[#475fd1] border-[#475fd1]/20",
+    badgeColor: "bg-[#4f47e6]/10 text-[#4f47e6] border-[#4f47e6]/20",
     description: "Architect high-performance web platforms, microservices, and autonomous AI automation pipelines with sub-second response times.",
     skills: ["React / Next.js", "TypeScript", "Node.js", "AI Workflows"],
     applyLink: "/careers",
@@ -60,12 +60,12 @@ export default function CareersPreview() {
           transition={{ duration: 0.5 }}
         >
           <div className="max-w-2xl">
-            <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-widest text-[#475fd1] uppercase mb-2.5 shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+            <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-widest text-[#4f47e6] uppercase mb-2.5 shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
               Careers &amp; Community Opportunities
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-              Build With Purpose at <span className="text-[#475fd1]">Brandex</span>
+              Build With Purpose at <span className="text-[#4f47e6]">Brandex</span>
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm font-normal mt-1.5">
               Join our engineering, growth, and community guilds in Bangalore or remotely. Work on real production software and developer education.
@@ -75,12 +75,12 @@ export default function CareersPreview() {
           <Button
             asChild
             size="default"
-            className="rounded-full self-start md:self-auto shrink-0 font-bold text-xs sm:text-sm h-11 px-6 bg-white hover:bg-[#475fd1] text-slate-900 hover:text-white border-2 border-slate-200 hover:border-[#475fd1] shadow-xs hover:shadow-lg hover:shadow-[#475fd1]/25 transition-all duration-300 group"
+            className="rounded-full self-start md:self-auto shrink-0 font-bold text-xs sm:text-sm h-11 px-6 bg-white hover:bg-[#4f47e6] text-slate-900 hover:text-white border-2 border-slate-200 hover:border-[#4f47e6] shadow-xs hover:shadow-lg hover:shadow-[#4f47e6]/25 transition-all duration-300 group"
           >
             <Link to="/careers" className="flex items-center gap-2.5">
               <span>View All Careers &amp; Openings</span>
               <div className="w-5 h-5 rounded-full bg-slate-100 group-hover:bg-white/20 flex items-center justify-center transition-colors">
-                <ArrowRight size={12} className="text-[#475fd1] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight size={12} className="text-[#4f47e6] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
               </div>
             </Link>
           </Button>
@@ -97,7 +97,7 @@ export default function CareersPreview() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="liquid-glass-card hover:bg-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between group transition-all duration-200 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-[#475fd1]/40"
+                className="liquid-glass-card hover:bg-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between group transition-all duration-200 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-[#4f47e6]/40"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
@@ -105,16 +105,16 @@ export default function CareersPreview() {
                       {role.department}
                     </Badge>
                     <span className="text-[11px] text-slate-500 font-medium flex items-center gap-1">
-                      <MapPin size={11} className="text-[#475fd1]" /> {role.location}
+                      <MapPin size={11} className="text-[#4f47e6]" /> {role.location}
                     </span>
                   </div>
 
                   <div className="flex items-start gap-3.5 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-[#475fd1]/10 flex items-center justify-center text-slate-700 group-hover:text-[#475fd1] transition-colors shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-[#4f47e6]/10 flex items-center justify-center text-slate-700 group-hover:text-[#4f47e6] transition-colors shrink-0">
                       <Icon size={20} />
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-[#475fd1] transition-colors leading-snug">
+                      <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-[#4f47e6] transition-colors leading-snug">
                         {role.title}
                       </h3>
                       <span className="text-xs font-semibold text-slate-500">{role.type}</span>
@@ -139,13 +139,13 @@ export default function CareersPreview() {
 
                 <div className="pt-4 border-t border-slate-200/70 flex items-center justify-between">
                   <span className="text-xs text-slate-500 font-medium flex items-center gap-1.5">
-                    <Sparkles size={12} className="text-[#475fd1]" /> Active Opportunity
+                    <Sparkles size={12} className="text-[#4f47e6]" /> Active Opportunity
                   </span>
                   
                   <Button
                     asChild
                     size="sm"
-                    className="h-8 px-4 rounded-xl bg-[#475fd1] hover:bg-[#3b51be] text-white text-xs font-bold shadow-xs hover:shadow-md hover:shadow-[#475fd1]/20 transition-all"
+                    className="h-8 px-4 rounded-xl bg-[#4f47e6] hover:bg-[#3b51be] text-white text-xs font-bold shadow-xs hover:shadow-md hover:shadow-[#4f47e6]/20 transition-all"
                   >
                     <Link to={role.applyLink} className="flex items-center gap-1.5">
                       <span>Apply Now</span>
@@ -167,7 +167,7 @@ export default function CareersPreview() {
           className="mt-8 liquid-glass-card rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#475fd1]/10 text-[#475fd1] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#4f47e6]/10 text-[#4f47e6] flex items-center justify-center shrink-0">
               <Briefcase size={20} />
             </div>
             <div>
@@ -185,7 +185,7 @@ export default function CareersPreview() {
               asChild
               variant="outline"
               size="sm"
-              className="rounded-xl border-slate-300 font-bold text-xs hover:bg-[#475fd1] hover:text-white hover:border-[#475fd1] transition-all"
+              className="rounded-xl border-slate-300 font-bold text-xs hover:bg-[#4f47e6] hover:text-white hover:border-[#4f47e6] transition-all"
             >
               <Link to="/community/status" className="flex items-center gap-1.5">
                 <span>Check Application Status</span>
@@ -195,7 +195,7 @@ export default function CareersPreview() {
             <Button
               asChild
               size="sm"
-              className="rounded-xl bg-slate-900 hover:bg-[#475fd1] text-white font-bold text-xs transition-all"
+              className="rounded-xl bg-slate-900 hover:bg-[#4f47e6] text-white font-bold text-xs transition-all"
             >
               <Link to="/community" className="flex items-center gap-1.5">
                 <span>Community Guilds</span>

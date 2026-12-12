@@ -202,7 +202,7 @@ export const CRMBridgePage: React.FC = () => {
           {/* Header Banner */}
           <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl relative overflow-hidden">
             {/* Ambient Violet/Indigo Halo */}
-            <div className="absolute -top-24 -right-24 w-80 h-80 bg-violet-600/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#4f47e6]/20 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 space-y-4">
@@ -289,12 +289,12 @@ export const CRMBridgePage: React.FC = () => {
           {syncFeedback && (
             <div className="p-4 bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900 rounded-2xl text-violet-800 dark:text-violet-200 text-sm font-semibold flex items-center justify-between animate-fade-in shadow-xs">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-violet-600 dark:text-violet-400 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-[#4f47e6] dark:text-violet-400 shrink-0" />
                 <span>{syncFeedback}</span>
               </div>
               <button
                 onClick={() => setSyncFeedback('')}
-                className="text-xs underline text-violet-600 hover:text-violet-800 font-bold"
+                className="text-xs underline text-[#4f47e6] hover:text-violet-800 font-bold"
               >
                 Dismiss
               </button>
@@ -308,7 +308,7 @@ export const CRMBridgePage: React.FC = () => {
               <div className="bg-card border-2 border-border/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="flex items-center justify-between pb-3 border-b border-border/60">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 flex items-center justify-center text-violet-600 dark:text-violet-400">
+                    <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 flex items-center justify-center text-[#4f47e6] dark:text-violet-400">
                       <Webhook className="w-5 h-5" />
                     </div>
                     <div>
@@ -379,7 +379,7 @@ export const CRMBridgePage: React.FC = () => {
                   <div className="pt-2 flex flex-col sm:flex-row gap-3">
                     <Button
                       type="submit"
-                      className="flex-1 bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs h-11 rounded-xl"
+                      className="flex-1 bg-[#4f47e6] hover:bg-[#4338ca] text-white font-bold text-xs h-11 rounded-xl"
                     >
                       <CheckCircle2 className="w-4 h-4 mr-1.5" /> Save &amp; Connect CRM
                     </Button>
@@ -397,7 +397,7 @@ export const CRMBridgePage: React.FC = () => {
                         </>
                       ) : (
                         <>
-                          <Activity className="w-3.5 h-3.5 mr-1.5 text-violet-600" /> Test Ping
+                          <Activity className="w-3.5 h-3.5 mr-1.5 text-[#4f47e6]" /> Test Ping
                         </>
                       )}
                     </Button>
@@ -500,7 +500,7 @@ export const CRMBridgePage: React.FC = () => {
 
                 <div className="p-3.5 bg-violet-50/70 dark:bg-violet-950/30 border border-violet-100 dark:border-violet-900/50 rounded-2xl text-xs space-y-1">
                   <div className="font-bold text-violet-900 dark:text-violet-200 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-violet-600" />
+                    <ShieldCheck className="w-4 h-4 text-[#4f47e6]" />
                     <span>Automatic Retry Queue &amp; Resilience</span>
                   </div>
                   <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed">
@@ -555,7 +555,7 @@ export const CRMBridgePage: React.FC = () => {
                 <Button
                   onClick={handleSyncAllPending}
                   disabled={isSyncingAll || stats.pendingCRM === 0}
-                  className="bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs h-9 rounded-xl"
+                  className="bg-[#4f47e6] hover:bg-[#4338ca] text-white font-bold text-xs h-9 rounded-xl"
                 >
                   <Send className="w-3.5 h-3.5 mr-1.5" />
                   <span>Sync {stats.pendingCRM} Pending</span>
@@ -590,7 +590,7 @@ export const CRMBridgePage: React.FC = () => {
                         <tr key={app.id} className="hover:bg-secondary/30 transition-colors">
                           <td className="py-3.5 px-3">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-mono font-bold text-violet-600 dark:text-violet-400">
+                              <span className="font-mono font-bold text-[#4f47e6] dark:text-violet-400">
                                 {app.id}
                               </span>
                               <button

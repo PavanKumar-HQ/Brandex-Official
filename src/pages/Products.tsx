@@ -1,15 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
   ArrowRight,
-  ChevronRight,
-  Layers,
-  Zap,
-  ShieldCheck,
-  Rocket,
-  ExternalLink,
+  Search,
+  X,
   CalendarDays
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -87,6 +83,66 @@ const softwareProducts = [
     ],
     productUrl: "/products/invoice-builder",
     popular: false
+  },
+  {
+    id: "squirrel-mac-storage",
+    title: "Squirrel — Mac Storage Manager",
+    badge: "macOS Utility",
+    category: "Developer & System Tools",
+    pricing: {
+      type: "lifetime",
+      regularPrice: "₹1,500",
+      discountPrice: "Free / Open",
+      cadence: "macOS App",
+      savings: "Lightweight • Native macOS",
+      offerLabel: "Early Access",
+      ctaText: "Request Access / Download",
+      buyUrl: "/contact?service=Squirrel%20Mac%20Storage"
+    },
+    heroImage: "/products/squirrel-storage-optimizer.jpg",
+    description: "Lightweight macOS storage analyzer and cleaner built to help developers and Mac users reclaim disk space from caches, build artifacts, and redundant files.",
+    keywords: [
+      "Mac storage cleaner",
+      "macOS disk analyzer",
+      "Squirrel Mac utility"
+    ],
+    highlights: [
+      "Fast disk usage breakdown for developer caches, node_modules, and system clutter",
+      "Safe cleanup workflow with clear preview before deleting files",
+      "Lightweight native performance with zero background bloat"
+    ],
+    productUrl: "/contact?service=Squirrel%20Mac%20Storage",
+    popular: false
+  },
+  {
+    id: "voxquest-crm",
+    title: "VoxQuest — Voice Dictation & Meeting Assistant",
+    badge: "Desktop App",
+    category: "AI & Productivity",
+    pricing: {
+      type: "lifetime",
+      regularPrice: "Custom",
+      discountPrice: "Offline-First",
+      cadence: "macOS App",
+      savings: "100% On-Device Privacy",
+      offerLabel: "v0.1.0",
+      ctaText: "Request VoxQuest Access",
+      buyUrl: "/contact?service=VoxQuest"
+    },
+    heroImage: "/products/voxquest-voice-dictation.jpg",
+    description: "100% offline voice dictation and meeting assistant for macOS. Press ⌘+K anywhere to dictate naturally, auto-capture Google Meet, Zoom & Teams calls, and generate executive summaries on-device.",
+    keywords: [
+      "VoxQuest",
+      "Offline voice dictation",
+      "AI meeting assistant macOS"
+    ],
+    highlights: [
+      "Global ⌘+K Voice Dictation: Hold-to-talk or tap-to-toggle into any app",
+      "Meeting Assistant: Dual-stream transcription & summaries for Meet, Zoom, and Teams",
+      "100% Offline & Private: On-device processing with custom dictionary & dictation modes"
+    ],
+    productUrl: "/contact?service=VoxQuest",
+    popular: false
   }
 ];
 
@@ -114,29 +170,27 @@ export default function Products() {
   const { openBooking } = useCalBooking();
   const { openCheckout } = useProductCheckout();
   const [activeTab, setActiveTab] = useState<"all" | "subscription" | "lifetime">("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [quickViewProduct, setQuickViewProduct] = useState<(typeof softwareProducts)[0] | null>(null);
 
   const filteredProducts = softwareProducts.filter((p) => {
-    if (activeTab === "all") return true;
-    return p.pricing.type === activeTab;
+    const matchesTab = activeTab === "all" || p.pricing.type === activeTab;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q);
+    return matchesTab && matchesSearch;
   });
-
-  const [selectedId, setSelectedId] = useState<string>(softwareProducts[0].id);
-
-  useEffect(() => {
-    if (!filteredProducts.some((p) => p.id === selectedId) && filteredProducts.length > 0) {
-      setSelectedId(filteredProducts[0].id);
-    }
-  }, [activeTab, filteredProducts, selectedId]);
-
-  const product = filteredProducts.find((p) => p.id === selectedId) || filteredProducts[0];
 
   return (
     <article className="min-h-screen bg-background text-foreground">
       {/* ── SEO Metadata & Rich Structured Data ── */}
       <SEOTags
-        title="Software Products, SaaS Tools & Lifetime Licenses | Brandex"
-        description="Explore ready-to-buy software products by Brandex: Travel CRM (₹1,500/mo) and Invoice Builder (₹6,000 Lifetime). Streamline operations with dedicated business software."
-        keywords="Brandex software products, Travel CRM software, travel agency CRM, invoice software, GST billing software, lifetime invoice software, SaaS tools Bangalore, business automation software"
+        title="Software Products, macOS Utilities & AI Tools | Brandex"
+        description="Explore software products by Brandex: Travel CRM (₹1,500/mo), Invoice Builder (₹6,000 Lifetime), Squirrel Mac Storage Manager, and VoxQuest Offline Voice Dictation."
+        keywords="Brandex software products, Travel CRM software, Invoice Builder GST, Squirrel Mac storage cleaner, VoxQuest offline voice dictation, AI meeting assistant macOS, SaaS tools Bangalore"
         canonicalUrl="https://www.brandex.co.in/products"
         type="website"
         image="https://www.brandex.co.in/og/services.png"
@@ -155,26 +209,18 @@ export default function Products() {
         }}
       />
 
-      {/* ── Top Hero Section ── */}
-      <header className="relative pt-4 sm:pt-6 pb-10 sm:pb-14 border-b border-border/40 bg-gradient-to-b from-primary/[0.03] via-background to-background overflow-hidden">
-        <div className="absolute top-1/2 right-10 -translate-y-1/2 w-96 h-96 bg-accent/[0.04] rounded-full blur-[140px] pointer-events-none" />
+      {/* ── Top Hero Section (Compact) ── */}
+      <header className="relative pt-3 sm:pt-4 pb-5 sm:pb-6 border-b border-border/40 bg-background overflow-hidden">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
+          <Breadcrumb items={[{ label: "Software Products" }]} className="mb-2.5" />
 
-        <div className="container mx-auto px-6 relative z-10">
-          <Breadcrumb items={[{ label: "Software Products" }]} className="mb-5" />
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-bold tracking-wide uppercase">
-                <Rocket size={13} className="text-accent" />
-                Commercial Software Products &amp; Subscriptions
-              </div>
-
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="max-w-2xl space-y-1.5">
+              <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
                 Software Built to Run &amp; Scale Your Business
               </h1>
-
-              <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed font-normal">
-                Ready-to-deploy software products built by Brandex. Available via flexible monthly subscriptions or one-time lifetime licenses with zero recurring fees.
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Ready-to-deploy software products by Brandex — flexible monthly subscriptions or one-time lifetime licenses.
               </p>
             </div>
 
@@ -212,165 +258,247 @@ export default function Products() {
         </div>
       </header>
 
-      {/* ── Main Products Explorer (Compact Selector + Balanced 50/50 Stage) ── */}
-      <section className="py-8 lg:py-12 bg-background relative">
+      {/* ── Main Products Catalog (Search + Compact Grid + Quick View) ── */}
+      <section className="py-6 lg:py-8 bg-background relative">
         <div className="container mx-auto px-4 sm:px-6">
-          {/* Compact Product Switcher Bar (Works cleanly for 2 or 20+ products) */}
-          <div className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6 border-b border-border/60 scrollbar-none">
-            {filteredProducts.map((p, idx) => {
-              const selected = p.id === product?.id;
-              return (
+          {/* Instant Search Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div className="relative flex-1 max-w-md">
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search products, tools, or categories..."
+                className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-card border border-border/80 rounded-xl focus:outline-none focus:border-[#475fd1] transition-colors"
+              />
+              {searchQuery && (
                 <button
-                  key={p.id}
                   type="button"
-                  onClick={() => setSelectedId(p.id)}
-                  aria-pressed={selected}
-                  className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
-                    selected
-                      ? "bg-[#475fd1] text-white border-[#475fd1] shadow-sm"
-                      : "bg-card text-foreground border-border/80 hover:border-[#475fd1]/50 hover:bg-secondary/50"
-                  }`}
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 >
-                  <span className={`font-mono text-[11px] ${selected ? "text-white/80" : "text-muted-foreground"}`}>
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span>{p.title.replace("Brandex ", "")}</span>
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                    selected ? "bg-white/20 text-white" : "bg-secondary text-muted-foreground"
-                  }`}>
-                    {p.pricing.discountPrice}
-                  </span>
+                  <X size={14} />
                 </button>
-              );
-            })}
+              )}
+            </div>
+            <p className="text-xs text-muted-foreground font-medium">
+              Showing {filteredProducts.length} of {softwareProducts.length} products
+            </p>
           </div>
 
-          {/* Balanced 50/50 Product Stage */}
-          {product && (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="bg-card border border-border/80 rounded-2xl p-5 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden"
+          {/* Compact Responsive Catalog Grid */}
+          {filteredProducts.length === 0 ? (
+            <div className="text-center py-12 border border-dashed border-border rounded-2xl">
+              <p className="text-sm text-muted-foreground mb-2">No products match "{searchQuery}".</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveTab("all");
+                }}
+                className="text-xs font-semibold text-[#475fd1] hover:underline"
               >
-                {product.popular && (
-                  <div className="absolute top-0 right-0 z-10">
-                    <span className="inline-block bg-[#475fd1] text-white font-bold text-[10px] uppercase tracking-widest px-3.5 py-1 rounded-bl-xl">
-                      Flagship Product
-                    </span>
-                  </div>
-                )}
-
-                <div className="grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-                  {/* Left: Product Preview */}
-                  <div className="lg:col-span-6">
-                    <Link
-                      to={product.productUrl}
-                      className="block rounded-xl overflow-hidden border border-border/70 bg-secondary group"
-                    >
-                      <div className="aspect-[16/10] w-full overflow-hidden">
-                        <img
-                          src={product.heroImage}
-                          alt={product.title}
-                          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                          loading="lazy"
-                        />
-                      </div>
-                    </Link>
-                  </div>
-
-                  {/* Right: Details, Pricing & Actions */}
-                  <div className="lg:col-span-6 space-y-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold text-[#475fd1] uppercase tracking-wider px-3 py-1 bg-[#475fd1]/10 rounded-full border border-[#475fd1]/20">
-                        {product.badge}
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {filteredProducts.map((item, idx) => (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => setQuickViewProduct(item)}
+                  className="group bg-card border border-slate-200/80 hover:border-[#475fd1]/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg hover:shadow-slate-900/[0.04] hover:-translate-y-0.5 transition-all duration-200 flex flex-col cursor-pointer"
+                >
+                  {/* Compact Thumbnail */}
+                  <div className="aspect-[16/9] max-h-44 w-full bg-secondary border-b border-border/60 relative overflow-hidden">
+                    <img
+                      src={item.heroImage}
+                      alt={item.title}
+                      className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                    {item.popular && (
+                      <span className="absolute top-2.5 right-2.5 bg-[#475fd1] text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
+                        Flagship
                       </span>
-                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-                        {product.pricing.offerLabel}
+                    )}
+                  </div>
+
+                  {/* Compact Body */}
+                  <div className="p-4 flex flex-col flex-1">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#475fd1] bg-[#475fd1]/10 px-2 py-0.5 rounded-md">
+                        {item.category}
+                      </span>
+                      <span className="text-[10px] font-semibold text-emerald-600">
+                        {item.pricing.offerLabel}
                       </span>
                     </div>
 
-                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-tight">
-                      <Link to={product.productUrl} className="hover:text-[#475fd1] transition-colors">
-                        {product.title}
-                      </Link>
+                    <h2 className="font-display text-base font-bold text-foreground group-hover:text-[#475fd1] transition-colors line-clamp-1 mb-1">
+                      {item.title}
                     </h2>
 
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                      {product.description}
+                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mb-4 flex-1">
+                      {item.description}
                     </p>
 
-                    <div className="flex flex-wrap items-baseline gap-2.5 py-2 border-y border-border/60">
-                      <span className="text-base font-bold text-muted-foreground/60 line-through">
-                        {product.pricing.regularPrice}
-                      </span>
-                      <span className="font-display text-2xl sm:text-3xl font-extrabold text-foreground">
-                        {product.pricing.discountPrice}
-                      </span>
-                      <span className="text-[#475fd1] font-semibold text-sm">
-                        {product.pricing.cadence}
-                      </span>
-                      <span className="text-xs font-medium text-emerald-600 ml-auto">
-                        {product.pricing.savings}
-                      </span>
-                    </div>
+                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                      <div className="flex items-baseline gap-1.5 tabular-nums">
+                        <span className="font-display text-lg font-extrabold text-foreground">
+                          {item.pricing.discountPrice}
+                        </span>
+                        <span className="text-[11px] text-muted-foreground">
+                          {item.pricing.cadence}
+                        </span>
+                      </div>
 
-                    <ul className="space-y-1.5">
-                      {product.highlights.slice(0, 4).map((h, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-foreground/85 leading-relaxed">
-                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0 mt-0.5" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
-                      <Button
-                        onClick={() =>
-                          openCheckout({
-                            productId: product.id,
-                            title: product.title,
-                            price: product.id === "invoice-builder" ? 6000 : 1500,
-                            regularPrice: product.id === "invoice-builder" ? 8000 : 2000,
-                            cadence: product.pricing.cadence,
-                            badge: product.pricing.offerLabel,
-                            description: product.description,
-                          })
-                        }
-                        size="lg"
-                        className="bg-[#475fd1] text-white hover:bg-[#374bb3] font-semibold text-sm px-6 h-11 cursor-pointer"
-                      >
-                        {product.pricing.ctaText} <ArrowRight size={15} className="ml-1.5" />
-                      </Button>
-
-                      <Button
-                        asChild
-                        size="lg"
-                        className="border border-border bg-card text-foreground hover:bg-secondary text-sm font-semibold h-11 px-5 cursor-pointer"
-                      >
-                        <Link to={product.productUrl}>
-                          View Details
-                        </Link>
-                      </Button>
-
-                      <button
-                        onClick={() => openBooking()}
-                        className="text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center gap-1.5 underline underline-offset-4 py-2 cursor-pointer"
-                      >
-                        <CalendarDays size={14} className="text-[#475fd1]" />
-                        Book Demo
-                      </button>
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#475fd1] text-white text-xs font-semibold group-hover:bg-[#374bb3] transition-colors">
+                        <span>Quick View</span>
+                        <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                      </span>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                </motion.div>
+              ))}
+            </div>
           )}
         </div>
       </section>
+
+      {/* ── Quick View Modal (Zero Page-Jump Friction) ── */}
+      <AnimatePresence>
+        {quickViewProduct && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6"
+            onClick={() => setQuickViewProduct(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-card border border-border rounded-t-2xl sm:rounded-2xl max-w-4xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-7 shadow-2xl relative"
+            >
+              <button
+                type="button"
+                onClick={() => setQuickViewProduct(null)}
+                aria-label="Close quick view"
+                className="sticky top-0 float-right z-10 p-1.5 rounded-lg bg-secondary text-muted-foreground hover:text-foreground cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+
+              <div className="grid md:grid-cols-12 gap-6 items-start">
+                <div className="md:col-span-5">
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden border border-border/70 bg-secondary">
+                    <img
+                      src={quickViewProduct.heroImage}
+                      alt={quickViewProduct.title}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                <div className="md:col-span-7 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold text-[#475fd1] uppercase tracking-wider px-2.5 py-0.5 bg-[#475fd1]/10 rounded-full">
+                      {quickViewProduct.badge}
+                    </span>
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600">
+                      {quickViewProduct.pricing.offerLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground">
+                    {quickViewProduct.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {quickViewProduct.description}
+                  </p>
+
+                  <div className="flex flex-wrap items-baseline gap-2.5 py-2.5 border-y border-border/60">
+                    <span className="text-sm font-bold text-muted-foreground/60 line-through">
+                      {quickViewProduct.pricing.regularPrice}
+                    </span>
+                    <span className="font-display text-2xl font-extrabold text-foreground">
+                      {quickViewProduct.pricing.discountPrice}
+                    </span>
+                    <span className="text-[#475fd1] font-semibold text-xs">
+                      {quickViewProduct.pricing.cadence}
+                    </span>
+                    <span className="text-xs font-medium text-emerald-600 ml-auto">
+                      {quickViewProduct.pricing.savings}
+                    </span>
+                  </div>
+
+                  <ul className="space-y-1.5">
+                    {quickViewProduct.highlights.slice(0, 4).map((h, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs text-foreground/85">
+                        <CheckCircle2 size={14} className="text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Button
+                  onClick={() => {
+                    const p = quickViewProduct;
+                    setQuickViewProduct(null);
+                    openCheckout({
+                      productId: p.id,
+                      title: p.title,
+                      price: p.id === "invoice-builder" ? 6000 : 1500,
+                      regularPrice: p.id === "invoice-builder" ? 8000 : 2000,
+                      cadence: p.pricing.cadence,
+                      badge: p.pricing.offerLabel,
+                      description: p.description,
+                    });
+                  }}
+                  size="lg"
+                  className="bg-[#475fd1] text-white hover:bg-[#374bb3] font-semibold text-sm px-5 h-10 cursor-pointer"
+                >
+                  {quickViewProduct.pricing.ctaText} <ArrowRight size={14} className="ml-1.5" />
+                </Button>
+
+                <Button
+                  asChild
+                  size="lg"
+                  className="border border-border bg-card text-foreground hover:bg-secondary text-sm font-semibold h-10 px-4 cursor-pointer"
+                >
+                  <Link to={quickViewProduct.productUrl}>
+                    Full Details
+                  </Link>
+                </Button>
+
+                <button
+                  onClick={() => {
+                    setQuickViewProduct(null);
+                    openBooking();
+                  }}
+                  className="text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center gap-1.5 underline underline-offset-4 py-2 cursor-pointer"
+                >
+                  <CalendarDays size={14} className="text-[#475fd1]" />
+                  Book Demo
+                </button>
+              </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ── Distinct Cross-Link: Case Studies & Custom Services ── */}
       <section className="py-14 bg-secondary/30 border-t border-border/60">

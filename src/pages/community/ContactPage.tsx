@@ -61,7 +61,7 @@ export const ContactPage: React.FC = () => {
             {/* Left side: Info */}
             <div className="space-y-8">
               <div>
-                <span className="text-violet-600 font-bold uppercase tracking-widest text-xs mb-3 block">GET IN TOUCH</span>
+                <span className="text-[#4f47e6] font-bold uppercase tracking-widest text-xs mb-3 block">GET IN TOUCH</span>
                 <h1 className="text-4xl sm:text-6xl font-display font-bold text-slate-900 tracking-tight leading-[1.1]">
                   Start a conversation with Brandex.
                 </h1>
@@ -73,12 +73,12 @@ export const ContactPage: React.FC = () => {
               <div className="space-y-6 pt-8 border-t border-slate-100">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-violet-50 rounded-xl flex items-center justify-center shrink-0">
-                    <Mail className="w-6 h-6 text-violet-600" />
+                    <Mail className="w-6 h-6 text-[#4f47e6]" />
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-lg">Email Us</h3>
                     <p className="text-slate-600 text-sm mt-1">For partnerships and general inquiries.</p>
-                    <a href="mailto:brandexhq@gmail.com" className="text-violet-600 font-bold mt-2 inline-block hover:underline">brandexhq@gmail.com</a>
+                    <a href="mailto:brandexhq@gmail.com" className="text-[#4f47e6] font-bold mt-2 inline-block hover:underline">brandexhq@gmail.com</a>
                   </div>
                 </div>
 
@@ -130,7 +130,7 @@ export const ContactPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={handleCopyId}
-                            className="text-xs font-semibold text-violet-600 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white shadow-2xs border border-violet-200"
+                            className="text-xs font-semibold text-[#4f47e6] hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white shadow-2xs border border-violet-200"
                           >
                             {copiedId ? (
                               <>
@@ -247,7 +247,7 @@ export const ContactPage: React.FC = () => {
                     <button 
                       type="submit" 
                       disabled={status === 'submitting'}
-                      className="w-full btn-primary h-14 text-base flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-bold"
+                      className="w-full btn-primary h-14 text-base flex items-center justify-center gap-2 bg-[#4f47e6] hover:bg-[#4338ca] text-white rounded-xl font-bold"
                     >
                       {status === 'submitting' ? (
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>

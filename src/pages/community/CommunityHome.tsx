@@ -181,7 +181,7 @@ export default function CommunityHome() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-mono font-bold text-violet-600 liquid-glass-pill px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-mono font-bold text-[#4f47e6] liquid-glass-pill px-2.5 py-0.5 rounded-full">
                       {circle.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-full border border-violet-200">
@@ -199,7 +199,7 @@ export default function CommunityHome() {
 
                   <div className="space-y-1.5 pt-3 border-t border-slate-100 text-xs text-slate-600">
                     <div className="flex items-center gap-2">
-                      <Code2 size={13} className="text-violet-600" />
+                      <Code2 size={13} className="text-[#4f47e6]" />
                       <span>Weekly Sprints &amp; Open Source</span>
                     </div>
                   </div>

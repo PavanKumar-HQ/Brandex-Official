@@ -64,7 +64,7 @@ export const BrandexUnifiedHub: React.FC = () => {
       onClick: handleJoinCircle,
       badge: 'Guild Circles',
       icon: Users,
-      iconColor: 'text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/60 border-violet-200 dark:border-violet-800'
+      iconColor: 'text-[#4f47e6] dark:text-violet-400 bg-violet-50 dark:bg-violet-950/60 border-violet-200 dark:border-violet-800'
     },
     {
       id: 'projects',

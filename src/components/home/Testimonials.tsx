@@ -105,12 +105,12 @@ export default function Testimonials() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }}
         >
-          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-widest text-[#475fd1] uppercase mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-widest text-[#4f47e6] uppercase mb-3 shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
             Verified Client Outcomes
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-3 tracking-tight">
-            Trusted by Modern <span className="text-[#475fd1]">Founders &amp; Operators</span>
+            Trusted by Modern <span className="text-[#4f47e6]">Founders &amp; Operators</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg font-normal">
             Direct feedback from leadership teams running mission-critical software built by Brandex.

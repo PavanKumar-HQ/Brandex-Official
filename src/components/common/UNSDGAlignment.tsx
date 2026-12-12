@@ -118,19 +118,19 @@ export const UNSDGAlignment: React.FC<UNSDGAlignmentProps> = ({
   return (
     <section className={`rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden ${className}`}>
       {/* Background Accent Subtle Glow */}
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-[#475fd1]/10 via-[#C5192D]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-[#4f47e6]/10 via-[#C5192D]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Banner */}
       <div className="space-y-3 relative z-10">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs font-mono font-bold tracking-wider uppercase">
-          <Globe2 size={14} className="text-[#475fd1]" />
+          <Globe2 size={14} className="text-[#4f47e6]" />
           <span>Global Impact Alignment</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Supporting the <span className="text-[#475fd1]">United Nations</span> Sustainable Development Goals
+              Supporting the <span className="text-[#4f47e6]">United Nations</span> Sustainable Development Goals
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
               At Brandex, our technology engineering, AI literacy bootcamps, and institutional education initiatives are actively engineered to support the United Nations 2030 Agenda for Sustainable Development.
@@ -141,7 +141,7 @@ export const UNSDGAlignment: React.FC<UNSDGAlignmentProps> = ({
             href="https://sdgs.un.org/goals" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475fd1] hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4f47e6] hover:underline shrink-0"
           >
             <span>Official UN SDG Framework</span>
             <ExternalLink size={12} />
@@ -177,7 +177,7 @@ export const UNSDGAlignment: React.FC<UNSDGAlignmentProps> = ({
 
                 {/* Title & Official Target */}
                 <div>
-                  <h3 className="font-display text-lg font-bold text-slate-900 group-hover:text-[#475fd1] transition-colors">
+                  <h3 className="font-display text-lg font-bold text-slate-900 group-hover:text-[#4f47e6] transition-colors">
                     {sdg.title}
                   </h3>
                   <span className="text-[11px] font-mono font-semibold text-slate-500 uppercase tracking-wider block mt-0.5">

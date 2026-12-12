@@ -322,7 +322,7 @@ export const ApplicationStatusPage: React.FC = () => {
       default:
         return (
           <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-400 border border-violet-200 dark:border-violet-800 text-xs font-bold rounded-full">
-            <Clock className="w-3.5 h-3.5 text-violet-600 animate-pulse" />
+            <Clock className="w-3.5 h-3.5 text-[#4f47e6] animate-pulse" />
             <span>Under Review</span>
           </span>
         );
@@ -345,7 +345,7 @@ export const ApplicationStatusPage: React.FC = () => {
         {/* Title Header */}
         <div className="text-center mb-8 space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/50 border border-violet-200 dark:border-violet-800 text-violet-700 dark:text-violet-300 text-xs font-bold">
-            <ShieldCheck className="w-3.5 h-3.5 text-violet-600" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#4f47e6]" />
             <span>Real-Time Database Verification Engine</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
@@ -379,7 +379,7 @@ export const ApplicationStatusPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full sm:w-auto px-6 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2 shrink-0 disabled:opacity-50 border border-violet-700"
+                className="w-full sm:w-auto px-6 py-2.5 bg-[#4f47e6] hover:bg-[#4338ca] text-white rounded-xl text-xs font-bold transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2 shrink-0 disabled:opacity-50 border border-violet-700"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                 <span>Track Status</span>
@@ -405,7 +405,7 @@ export const ApplicationStatusPage: React.FC = () => {
                   setSearchId(id);
                   handleSearch(id);
                 }}
-                className="font-mono text-[11px] px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-violet-950/40 text-slate-700 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 border border-slate-200 dark:border-slate-700 rounded-lg shadow-2xs active:scale-95 transition-all"
+                className="font-mono text-[11px] px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-violet-950/40 text-slate-700 dark:text-slate-300 hover:text-[#4f47e6] dark:hover:text-violet-400 border border-slate-200 dark:border-slate-700 rounded-lg shadow-2xs active:scale-95 transition-all"
               >
                 {id}
               </button>
@@ -425,7 +425,7 @@ export const ApplicationStatusPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-sm font-extrabold text-violet-600 dark:text-violet-400 tracking-wider">
+                  <span className="font-mono text-sm font-extrabold text-[#4f47e6] dark:text-violet-400 tracking-wider">
                     {result.id}
                   </span>
                   <button
@@ -511,7 +511,7 @@ export const ApplicationStatusPage: React.FC = () => {
                       {st.done ? (
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       ) : st.current ? (
-                        <span className="w-2 h-2 rounded-full bg-violet-600 animate-pulse" />
+                        <span className="w-2 h-2 rounded-full bg-[#4f47e6] animate-pulse" />
                       ) : null}
                     </div>
                     <div className="font-bold text-xs">{st.title}</div>
@@ -543,7 +543,7 @@ export const ApplicationStatusPage: React.FC = () => {
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                   {result.metaLabel2}
                 </span>
-                <span className="text-xs font-semibold text-violet-600 dark:text-violet-400 mt-0.5 block truncate">
+                <span className="text-xs font-semibold text-[#4f47e6] dark:text-violet-400 mt-0.5 block truncate">
                   {result.metaValue2}
                 </span>
               </div>
@@ -552,7 +552,7 @@ export const ApplicationStatusPage: React.FC = () => {
             {/* Reviewer Feedback Box */}
             <div className="p-4 bg-violet-50/50 dark:bg-violet-950/20 border border-violet-100 dark:border-violet-900/60 rounded-2xl space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-bold text-violet-900 dark:text-violet-300 uppercase tracking-wide">
-                <FileCheck className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+                <FileCheck className="w-4 h-4 text-[#4f47e6] dark:text-violet-400" />
                 <span>Admissions Committee Notes</span>
               </div>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -560,7 +560,7 @@ export const ApplicationStatusPage: React.FC = () => {
               </p>
               <div className="text-[10px] text-slate-400 pt-1 font-mono flex items-center justify-between">
                 <span>Timestamp: {result.submittedAt}</span>
-                <span className="text-violet-600 dark:text-violet-400">Database Record: Persistent</span>
+                <span className="text-[#4f47e6] dark:text-violet-400">Database Record: Persistent</span>
               </div>
             </div>
 
@@ -624,7 +624,7 @@ export const ApplicationStatusPage: React.FC = () => {
 
                 <NavLink
                   to="/contact"
-                  className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 border border-violet-700 active:scale-95"
+                  className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-[#4f47e6] hover:bg-[#4338ca] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 border border-violet-700 active:scale-95"
                 >
                   <span>Need Help? Contact Leads</span>
                   <ArrowRight className="w-3.5 h-3.5" />

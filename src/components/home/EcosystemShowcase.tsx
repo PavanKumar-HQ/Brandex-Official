@@ -62,12 +62,12 @@ export default function EcosystemShowcase() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest text-[#475fd1] uppercase mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest text-[#4f47e6] uppercase mb-3 shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
             Brandex Ecosystem
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Community, Education & <span className="text-[#475fd1]">Open Source</span>
+            Community, Education & <span className="text-[#4f47e6]">Open Source</span>
           </h2>
           <p className="text-slate-600 text-sm sm:text-base font-normal mt-2 leading-relaxed">
             Beyond client work, we support students, developers, and founders with free learning resources and open-source software.

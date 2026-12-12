@@ -45,8 +45,8 @@ export default function Hero() {
           >
             {/* Badge */}
             <motion.div variants={item}>
-              <div className="liquid-glass-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-[#475fd1] text-xs sm:text-sm font-mono font-bold tracking-wider uppercase mb-5 shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+              <div className="liquid-glass-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-[#4f47e6] text-xs sm:text-sm font-mono font-bold tracking-wider uppercase mb-5 shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
                 End-to-End Technology &amp; Business Solutions
               </div>
             </motion.div>
@@ -78,7 +78,7 @@ export default function Hero() {
                 <Button
                   asChild
                   size="lg"
-                  className="w-full sm:w-auto group bg-[#475fd1] hover:bg-[#3b51be] text-white h-12 sm:h-14 px-6 sm:px-10 rounded-full text-base sm:text-lg font-semibold shadow-lg shadow-[#475fd1]/25 hover:shadow-xl hover:shadow-[#475fd1]/35 transition-all duration-300 justify-center"
+                  className="w-full sm:w-auto group bg-[#4f47e6] hover:bg-[#3b51be] text-white h-12 sm:h-14 px-6 sm:px-10 rounded-full text-base sm:text-lg font-semibold shadow-lg shadow-[#4f47e6]/25 hover:shadow-xl hover:shadow-[#4f47e6]/35 transition-all duration-300 justify-center"
                 >
                   <Link to="/contact" className="flex items-center justify-center gap-2">
                     <span>Get Free Consultation</span>

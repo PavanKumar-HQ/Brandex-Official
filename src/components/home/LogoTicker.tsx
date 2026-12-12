@@ -67,12 +67,12 @@ export default function LogoTicker() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest text-[#475fd1] uppercase mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest text-[#4f47e6] uppercase mb-3 shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
             Verified Enterprise Clients
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Trusted by <span className="text-[#475fd1]">Industry Pioneers</span>
+            Trusted by <span className="text-[#4f47e6]">Industry Pioneers</span>
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2 font-normal">
             Real enterprise web applications, educational portals, and automated platforms engineered by Brandex.

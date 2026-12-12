@@ -89,7 +89,7 @@ export const WorkWithBrandexPage: React.FC = () => {
       title: 'Workshops and Hackathons',
       subtitle: 'Collaborate on multi-day technology bootcamps, Capture The Flag competitions, or UI/UX design workshops.',
       icon: Layers,
-      color: 'text-violet-600 bg-violet-50 border-violet-200',
+      color: 'text-[#4f47e6] bg-violet-50 border-violet-200',
       badge: 'Events & Labs'
     },
     {

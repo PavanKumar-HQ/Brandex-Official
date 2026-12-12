@@ -378,7 +378,7 @@ export default function Navbar() {
                             <Link
                               to="/community/search"
                               onClick={() => setActiveDropdown(null)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-violet-50 text-violet-600 hover:bg-violet-600 hover:text-white text-xs font-bold transition-all shadow-2xs"
+                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-violet-50 text-[#4f47e6] hover:bg-[#4f47e6] hover:text-white text-xs font-bold transition-all shadow-2xs"
                             >
                               <Search size={12} />
                               <span>Search Community</span>

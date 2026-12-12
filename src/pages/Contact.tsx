@@ -363,7 +363,7 @@ export default function ContactPage() {
                           setCopiedId(true);
                           setTimeout(() => setCopiedId(false), 2000);
                         }}
-                        className="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
+                        className="text-xs font-semibold text-[#4f47e6] dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
                       >
                         {copiedId ? (
                           <>
@@ -395,7 +395,7 @@ export default function ContactPage() {
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <Link
                     to={`/status?id=${applicationId}`}
-                    className="flex-1 bg-violet-600 hover:bg-violet-700 text-white h-12 rounded-xl font-bold text-sm shadow-md flex items-center justify-center gap-2"
+                    className="flex-1 bg-[#4f47e6] hover:bg-[#4338ca] text-white h-12 rounded-xl font-bold text-sm shadow-md flex items-center justify-center gap-2"
                   >
                     <span>Track Status Live</span>
                     <ArrowRight size={15} />

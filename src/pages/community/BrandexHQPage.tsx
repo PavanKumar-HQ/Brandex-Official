@@ -98,7 +98,7 @@ export const BrandexHQPage: React.FC = () => {
 
           <div className="p-6 bg-white border border-slate-200 rounded-2xl space-y-4 hover:border-indigo-300 hover:shadow-sm transition-all flex flex-col justify-between">
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-violet-50 text-[#4f47e6] flex items-center justify-center font-bold">
                 <Zap className="w-5 h-5" />
               </div>
               <h4 className="font-display font-bold text-lg text-slate-900">

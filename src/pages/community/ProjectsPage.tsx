@@ -313,7 +313,7 @@ export const ProjectsPage: React.FC = () => {
         {/* Title Header with Live Status & Actions */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-8 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-[#4f47e6] dark:text-violet-400 text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Live GitHub API Telemetry</span>
               {lastSyncTime && (
@@ -336,7 +336,7 @@ export const ProjectsPage: React.FC = () => {
               className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-2xs transition-all flex items-center gap-2 disabled:opacity-60"
               title="Query GitHub API for fresh telemetry"
             >
-              <RotateCw className={`w-3.5 h-3.5 ${isFetchingGitHub ? 'animate-spin text-violet-600' : ''}`} />
+              <RotateCw className={`w-3.5 h-3.5 ${isFetchingGitHub ? 'animate-spin text-[#4f47e6]' : ''}`} />
               <span>{isFetchingGitHub ? 'Querying GitHub...' : 'Refresh Live Telemetry'}</span>
             </button>
 
@@ -346,7 +346,7 @@ export const ProjectsPage: React.FC = () => {
                 setPrVerificationResult(null);
                 setPrUrl('');
               }}
-              className="px-5 py-2.5 rounded-xl bg-[#475fd1] hover:bg-[#374bb3] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2 active:scale-95"
+              className="px-5 py-2.5 rounded-xl bg-[#4f47e6] hover:bg-[#4338ca] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2 active:scale-95"
             >
               <GitPullRequest className="w-4 h-4" />
               <span>Submit Merged PR Claim</span>
@@ -357,7 +357,7 @@ export const ProjectsPage: React.FC = () => {
         {/* Filters & Search */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-8">
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Filter className="w-4 h-4 text-violet-600 shrink-0" />
+            <Filter className="w-4 h-4 text-[#4f47e6] shrink-0" />
             <div className="relative w-full sm:w-auto">
               <select
                 value={filterCategory}
@@ -378,7 +378,7 @@ export const ProjectsPage: React.FC = () => {
                 type="checkbox"
                 checked={filterGoodFirstIssuesOnly}
                 onChange={(e) => setFilterGoodFirstIssuesOnly(e.target.checked)}
-                className="rounded text-violet-600 focus:ring-violet-500"
+                className="rounded text-[#4f47e6] focus:ring-violet-500"
               />
               <span>Good First Issues Only</span>
             </label>
@@ -412,7 +412,7 @@ export const ProjectsPage: React.FC = () => {
                 <div>
                   {/* Top Bar: Icon + Live Stats */}
                   <div className="flex items-start justify-between gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-800/60 flex items-center justify-center font-mono font-bold text-sm">
+                    <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/40 text-[#4f47e6] dark:text-violet-400 border border-violet-200 dark:border-violet-800/60 flex items-center justify-center font-mono font-bold text-sm">
                       {project.title.substring(0, 2).toUpperCase()}
                     </div>
 
@@ -434,7 +434,7 @@ export const ProjectsPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                  <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-[#4f47e6] dark:group-hover:text-violet-400 transition-colors">
                     {project.title}
                   </h3>
 
@@ -494,7 +494,7 @@ export const ProjectsPage: React.FC = () => {
                     {project.previewUrl && (
                       <button
                         onClick={() => handleOpenPreview(project)}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs active:scale-98 text-center cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#4f47e6] hover:bg-[#4338ca] text-white text-xs font-bold rounded-xl transition-all shadow-xs active:scale-98 text-center cursor-pointer"
                         title="Open interactive preview with device viewport switcher"
                       >
                         <Eye className="w-3.5 h-3.5 shrink-0" />
@@ -526,7 +526,7 @@ export const ProjectsPage: React.FC = () => {
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <Award className="w-5 h-5 text-violet-600 dark:text-violet-400" />
+                  <Award className="w-5 h-5 text-[#4f47e6] dark:text-violet-400" />
                   <h3 className="font-bold text-lg text-slate-900 dark:text-white">
                     Submit Merged PR Claim
                   </h3>
@@ -616,7 +616,7 @@ export const ProjectsPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isVerifyingPr}
-                    className="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2 disabled:opacity-50"
+                    className="px-5 py-2 rounded-xl bg-[#4f47e6] hover:bg-[#4338ca] text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2 disabled:opacity-50"
                   >
                     {isVerifyingPr ? (
                       <>

@@ -83,14 +83,14 @@ function createVioletEarthCanvasTexture(geojson?: any): { earthMap: THREE.Canvas
 
       if (!isBump) {
         // Coastal Glow & Fill
-        targetCtx.shadowColor = "#475fd1";
+        targetCtx.shadowColor = "#4f47e6";
         targetCtx.shadowBlur = 10;
         targetCtx.fillStyle = "#1e2c69";
         targetCtx.fill();
 
         // Sharp Boundary Outline
         targetCtx.shadowBlur = 0;
-        targetCtx.strokeStyle = "#475fd1";
+        targetCtx.strokeStyle = "#4f47e6";
         targetCtx.lineWidth = 1.2;
         targetCtx.stroke();
       } else {
@@ -181,7 +181,7 @@ function NetworkArc({ start, end, radius }: { start: THREE.Vector3; end: THREE.V
         new THREE.Line(
           geo,
           new THREE.LineBasicMaterial({
-            color: new THREE.Color("#475fd1"),
+            color: new THREE.Color("#4f47e6"),
             transparent: true,
             opacity: 0.65,
             linewidth: 1.5,
@@ -243,7 +243,7 @@ function DottedGlobeMatrix({ radius }: { radius: number }) {
 
   return (
     <points geometry={geo}>
-      <pointsMaterial size={0.028} color="#475fd1" transparent opacity={0.4} sizeAttenuation />
+      <pointsMaterial size={0.028} color="#4f47e6" transparent opacity={0.4} sizeAttenuation />
     </points>
   );
 }
@@ -275,14 +275,14 @@ function HubMarker({
       {/* Center Beacon Dot */}
       <mesh>
         <sphereGeometry args={[hub.isHQ ? 0.048 : 0.032, 16, 16]} />
-        <meshBasicMaterial color={hub.isHQ ? "#ffffff" : "#475fd1"} />
+        <meshBasicMaterial color={hub.isHQ ? "#ffffff" : "#4f47e6"} />
       </mesh>
 
       {/* Pulsing Outer Ring */}
       <mesh ref={ringRef}>
         <sphereGeometry args={[hub.isHQ ? 0.08 : 0.055, 16, 16]} />
         <meshBasicMaterial
-          color={hub.isHQ ? "#475fd1" : "#687ff0"}
+          color={hub.isHQ ? "#4f47e6" : "#687ff0"}
           transparent
           opacity={hub.isHQ ? 0.6 : 0.35}
           wireframe
@@ -298,7 +298,7 @@ function AtmosphereGlow({ radius }: { radius: number }) {
     <mesh>
       <sphereGeometry args={[radius * 1.08, 48, 48]} />
       <meshBasicMaterial
-        color="#475fd1"
+        color="#4f47e6"
         transparent
         opacity={0.12}
         side={THREE.BackSide}

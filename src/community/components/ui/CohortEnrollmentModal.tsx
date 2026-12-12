@@ -350,7 +350,7 @@ export const CohortEnrollmentModal: React.FC = () => {
         <div className="hidden md:flex flex-col w-72 lg:w-80 bg-slate-900 text-white p-6 lg:p-8 border-r border-slate-800 shrink-0 justify-between relative overflow-hidden">
           {/* Ambient Gradient */}
           <div className="absolute -top-24 -left-24 w-64 h-64 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-violet-600/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-[#4f47e6]/15 rounded-full blur-3xl pointer-events-none" />
 
           {/* Sidebar Top: Logo & Title */}
           <div className="space-y-6 relative z-10">
@@ -551,7 +551,7 @@ export const CohortEnrollmentModal: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleCopyRef}
-                        className="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors cursor-pointer px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
+                        className="text-xs font-semibold text-[#4f47e6] dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors cursor-pointer px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
                       >
                         {copiedRef ? (
                           <>

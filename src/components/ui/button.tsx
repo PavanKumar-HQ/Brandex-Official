@@ -10,15 +10,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#475fd1] text-white hover:bg-[#3b51be] shadow-[0_4px_14px_rgba(71,95,209,0.32),inset_0_1px_1px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_20px_rgba(71,95,209,0.45)] border border-[#3b51be] hover:-translate-y-0.5",
+          "bg-[#4f47e6] text-white hover:bg-[#3b51be] shadow-[0_4px_14px_rgba(71,95,209,0.32),inset_0_1px_1px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_20px_rgba(71,95,209,0.45)] border border-[#3b51be] hover:-translate-y-0.5",
         brand:
-          "bg-[#475fd1] text-white hover:bg-[#3b51be] shadow-[0_4px_14px_rgba(71,95,209,0.32),inset_0_1px_1px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_20px_rgba(71,95,209,0.45)] border border-[#3b51be] hover:-translate-y-0.5",
+          "bg-[#4f47e6] text-white hover:bg-[#3b51be] shadow-[0_4px_14px_rgba(71,95,209,0.32),inset_0_1px_1px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_20px_rgba(71,95,209,0.45)] border border-[#3b51be] hover:-translate-y-0.5",
         accent:
-          "bg-[#475fd1] text-white hover:bg-[#3b51be] shadow-[0_4px_14px_rgba(71,95,209,0.32),inset_0_1px_1px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_20px_rgba(71,95,209,0.45)] border border-[#3b51be] hover:-translate-y-0.5",
+          "bg-[#4f47e6] text-white hover:bg-[#3b51be] shadow-[0_4px_14px_rgba(71,95,209,0.32),inset_0_1px_1px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_20px_rgba(71,95,209,0.45)] border border-[#3b51be] hover:-translate-y-0.5",
         liquidGlass:
-          "bg-white text-slate-900 hover:text-[#475fd1] hover:bg-slate-50 border border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,1)] hover:shadow-[0_4px_16px_rgba(15,23,42,0.12)] hover:border-slate-400 hover:-translate-y-0.5",
+          "bg-white text-slate-900 hover:text-[#4f47e6] hover:bg-slate-50 border border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,1)] hover:shadow-[0_4px_16px_rgba(15,23,42,0.12)] hover:border-slate-400 hover:-translate-y-0.5",
         outline:
-          "bg-white text-slate-900 hover:text-[#475fd1] hover:bg-slate-50 border border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,1)] hover:shadow-[0_4px_16px_rgba(15,23,42,0.12)] hover:border-slate-400 hover:-translate-y-0.5",
+          "bg-white text-slate-900 hover:text-[#4f47e6] hover:bg-slate-50 border border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.08),inset_0_1px_1px_rgba(255,255,255,1)] hover:shadow-[0_4px_16px_rgba(15,23,42,0.12)] hover:border-slate-400 hover:-translate-y-0.5",
         destructive:
           "bg-red-600 text-white hover:bg-red-700 shadow-[0_4px_12px_rgba(220,38,38,0.3)] hover:shadow-[0_6px_18px_rgba(220,38,38,0.4)] border border-red-700 hover:-translate-y-0.5",
         secondary:

@@ -418,7 +418,7 @@ export default function CareersPage() {
                           setCopiedId(true);
                           setTimeout(() => setCopiedId(false), 2000);
                         }}
-                        className="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
+                        className="text-xs font-semibold text-[#4f47e6] dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
                       >
                         {copiedId ? (
                           <>
@@ -449,7 +449,7 @@ export default function CareersPage() {
                   <div className="pt-2 flex flex-col sm:flex-row justify-center gap-3">
                     <Link
                       to={`/status?id=${submittedAppId}`}
-                      className="btn-primary px-6 py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 text-white"
+                      className="btn-primary px-6 py-2.5 text-xs font-bold rounded-xl flex items-center justify-center gap-2 bg-[#4f47e6] hover:bg-[#4338ca] text-white"
                     >
                       <span>Track Application Status</span>
                       <ArrowRight className="w-4 h-4" />

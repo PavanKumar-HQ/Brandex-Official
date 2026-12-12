@@ -60,7 +60,7 @@ export const CommunityPage: React.FC = () => {
         widgetStatValue="3,492"
         widgetStatusLabel="Guild Activity"
         widgetStatusText="High engagement"
-        gradientFrom="text-violet-600"
+        gradientFrom="text-[#4f47e6]"
         gradientTo="bg-violet-50"
       />
 

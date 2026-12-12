@@ -147,13 +147,13 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Narrative */}
             <div className="lg:col-span-7 space-y-6 scroll-reveal">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#475fd1]/10 border border-[#475fd1]/20 text-[#475fd1] text-xs font-mono font-bold tracking-wider uppercase shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#4f47e6]/10 border border-[#4f47e6]/20 text-[#4f47e6] text-xs font-mono font-bold tracking-wider uppercase shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
                 About Brandex &amp; Our Mission
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-                The technology partner businesses trust to <span className="text-[#475fd1]">build, automate &amp; scale</span>
+                The technology partner businesses trust to <span className="text-[#4f47e6]">build, automate &amp; scale</span>
               </h1>
 
               <p className="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal">
@@ -162,8 +162,8 @@ export default function AboutPage() {
 
               {/* Fused Mission Statement */}
               <div className="p-6 rounded-2xl bg-[#f8fafd] border border-slate-200/90 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#475fd1]">
-                  <Target size={14} className="text-[#475fd1]" />
+                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#4f47e6]">
+                  <Target size={14} className="text-[#4f47e6]" />
                   <span>Our Mission</span>
                 </div>
                 <p className="text-base text-slate-700 leading-relaxed">
@@ -177,15 +177,15 @@ export default function AboutPage() {
               {/* Verified Commitments */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-2">
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-                  <span className="block text-xs font-mono font-bold text-[#475fd1] uppercase">Ownership</span>
+                  <span className="block text-xs font-mono font-bold text-[#4f47e6] uppercase">Ownership</span>
                   <span className="text-xs font-semibold text-slate-800">100% Source Code Handover</span>
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-                  <span className="block text-xs font-mono font-bold text-[#475fd1] uppercase">Performance</span>
+                  <span className="block text-xs font-mono font-bold text-[#4f47e6] uppercase">Performance</span>
                   <span className="text-xs font-semibold text-slate-800">95+ Core Web Vitals</span>
                 </div>
                 <div className="p-3.5 rounded-xl border border-slate-200 bg-white col-span-2 sm:col-span-1">
-                  <span className="block text-xs font-mono font-bold text-[#475fd1] uppercase">Headquarters</span>
+                  <span className="block text-xs font-mono font-bold text-[#4f47e6] uppercase">Headquarters</span>
                   <span className="text-xs font-semibold text-slate-800">Vijaynagar, Bangalore</span>
                 </div>
               </div>
@@ -195,7 +195,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 scroll-reveal scroll-reveal-delay-2">
               <div className="bg-[#f8fafd] border-2 border-slate-200 rounded-3xl p-8 sm:p-10 shadow-sm relative overflow-hidden flex flex-col justify-between space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#475fd1] bg-[#475fd1]/10 px-3 py-1 rounded-full">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#4f47e6] bg-[#4f47e6]/10 px-3 py-1 rounded-full">
                     Entity Profile
                   </span>
                   <span className="text-xs font-mono font-semibold text-slate-500">
@@ -222,7 +222,7 @@ export default function AboutPage() {
                   </div>
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-500 font-medium">Contact</span>
-                    <span className="font-mono font-semibold text-[#475fd1]">+91 94809 44727</span>
+                    <span className="font-mono font-semibold text-[#4f47e6]">+91 94809 44727</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-500 font-medium">Email</span>
@@ -242,7 +242,7 @@ export default function AboutPage() {
       <section className="py-12 lg:py-16 bg-white border-b border-slate-200/80">
         <div className="container mx-auto px-6 max-w-[1400px]">
           <div className="max-w-2xl mb-10 scroll-reveal">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#475fd1]/10 text-[#475fd1] text-xs font-mono font-bold tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#4f47e6]/10 text-[#4f47e6] text-xs font-mono font-bold tracking-wider uppercase mb-3">
               Core Principles
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">What we stand for</h2>
@@ -252,8 +252,8 @@ export default function AboutPage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {values.map((v, i) => (
-              <div key={v.title} className={`scroll-reveal scroll-reveal-delay-${i + 1} p-5 sm:p-6 bg-[#f8fafd] border border-slate-200/90 rounded-2xl hover:border-[#475fd1]/40 transition-all`}>
-                <div className="w-11 h-11 rounded-xl bg-[#475fd1]/10 flex items-center justify-center mb-4 text-[#475fd1]">
+              <div key={v.title} className={`scroll-reveal scroll-reveal-delay-${i + 1} p-5 sm:p-6 bg-[#f8fafd] border border-slate-200/90 rounded-2xl hover:border-[#4f47e6]/40 transition-all`}>
+                <div className="w-11 h-11 rounded-xl bg-[#4f47e6]/10 flex items-center justify-center mb-4 text-[#4f47e6]">
                   <v.icon size={20} />
                 </div>
                 <h3 className="font-display font-bold text-base text-slate-900 mb-1.5">{v.title}</h3>
@@ -268,9 +268,9 @@ export default function AboutPage() {
       <section className="py-12 lg:py-16 bg-[#f8fafd] border-b border-slate-200/80">
         <div className="container mx-auto px-6 max-w-[1400px]">
           <div className="text-center max-w-2xl mx-auto mb-10 scroll-reveal">
-            <p className="text-xs font-mono font-bold uppercase tracking-widest text-[#475fd1] mb-2">Why Us</p>
+            <p className="text-xs font-mono font-bold uppercase tracking-widest text-[#4f47e6] mb-2">Why Us</p>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-              Why choose <span className="text-[#475fd1]">Brandex</span>?
+              Why choose <span className="text-[#4f47e6]">Brandex</span>?
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               We deliver complete digital transformation and engineering solutions — not just standalone code.
@@ -286,9 +286,9 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.45, delay: i * 0.05 }}
-                  className="p-4 bg-white border border-slate-200/90 rounded-2xl hover:border-[#475fd1]/50 hover:shadow-md transition-all duration-200"
+                  className="p-4 bg-white border border-slate-200/90 rounded-2xl hover:border-[#4f47e6]/50 hover:shadow-md transition-all duration-200"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#475fd1]/10 flex items-center justify-center mb-3 text-[#475fd1]">
+                  <div className="w-9 h-9 rounded-xl bg-[#4f47e6]/10 flex items-center justify-center mb-3 text-[#4f47e6]">
                     <Icon size={16} />
                   </div>
                   <h3 className="font-display font-bold text-xs sm:text-sm text-slate-900 mb-1.5">{item.title}</h3>

@@ -60,10 +60,10 @@ export default function ClassDetailPage() {
       default:
         return {
           icon: <BookOpen className="w-8 h-8" />,
-          accentBg: "bg-violet-50 text-violet-600 border-violet-100 group-hover:bg-violet-600 group-hover:text-white",
+          accentBg: "bg-violet-50 text-[#4f47e6] border-violet-100 group-hover:bg-[#4f47e6] group-hover:text-white",
           glowBorder: "hover:border-violet-300 hover:shadow-violet-500/10",
           tagBg: "bg-violet-50 text-violet-700 border-violet-100",
-          buttonColor: "text-violet-600 group-hover:text-violet-700",
+          buttonColor: "text-[#4f47e6] group-hover:text-violet-700",
           subtitle: "Grammar, Prose & Poetry",
         };
     }

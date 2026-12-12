@@ -393,7 +393,7 @@ export default function TeamMemberPage() {
                     <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
                       {other.bio}
                     </p>
-                    <div className="w-full py-2.5 px-4 rounded-xl bg-slate-100 group-hover:bg-[#475fd1] text-slate-800 group-hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all duration-200">
+                    <div className="w-full py-2.5 px-4 rounded-xl bg-slate-100 group-hover:bg-[#4f47e6] text-slate-800 group-hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all duration-200">
                       <span>View Full Profile</span>
                       <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                     </div>

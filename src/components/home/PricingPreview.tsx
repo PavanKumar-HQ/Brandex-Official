@@ -92,12 +92,12 @@ export default function PricingPreview() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-widest text-[#475fd1] uppercase mb-4 bg-indigo-50 border border-indigo-100 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold tracking-widest text-[#4f47e6] uppercase mb-4 bg-indigo-50 border border-indigo-100 shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
             Pricing &amp; Plans
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
-            How much does custom software engineering cost at <span className="text-[#475fd1]">Brandex?</span>
+            How much does custom software engineering cost at <span className="text-[#4f47e6]">Brandex?</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg font-normal leading-relaxed">
             Brandex provides transparent software engineering plans with zero recurring platform tax and 100% full source code ownership.
@@ -115,14 +115,14 @@ export default function PricingPreview() {
               transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
               className={`relative rounded-3xl p-7 sm:p-9 flex flex-col justify-between transition-all duration-300 bg-white ${
                 pkg.popular
-                  ? "border-2 border-[#475fd1] shadow-xl shadow-[#475fd1]/10"
+                  ? "border-2 border-[#4f47e6] shadow-xl shadow-[#4f47e6]/10"
                   : "border border-slate-200/90 shadow-sm hover:shadow-md"
               }`}
             >
               {/* Optional Top Floating Badge */}
               {pkg.topBadge && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                  <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#475fd1] text-white text-[11px] font-bold tracking-wide shadow-md">
+                  <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#4f47e6] text-white text-[11px] font-bold tracking-wide shadow-md">
                     <Zap size={11} fill="white" />
                     <span>{pkg.topBadge}</span>
                   </span>
@@ -205,8 +205,8 @@ export default function PricingPreview() {
                   to={pkg.ctaLink}
                   className={`w-full h-12 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 flex items-center justify-center gap-2 group ${
                     pkg.popular
-                      ? "bg-[#475fd1] hover:bg-[#3b51be] text-white shadow-md shadow-[#475fd1]/25 hover:shadow-xl hover:shadow-[#475fd1]/35 hover:-translate-y-0.5 active:translate-y-0"
-                      : "bg-white hover:bg-indigo-50/50 border-2 border-slate-200 hover:border-[#475fd1] text-slate-900 hover:text-[#475fd1] shadow-2xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
+                      ? "bg-[#4f47e6] hover:bg-[#3b51be] text-white shadow-md shadow-[#4f47e6]/25 hover:shadow-xl hover:shadow-[#4f47e6]/35 hover:-translate-y-0.5 active:translate-y-0"
+                      : "bg-white hover:bg-indigo-50/50 border-2 border-slate-200 hover:border-[#4f47e6] text-slate-900 hover:text-[#4f47e6] shadow-2xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
                   }`}
                 >
                   <span>{pkg.ctaText}</span>

@@ -241,7 +241,7 @@ export default function CampusAmbassadorPage() {
                           setCopiedId(true);
                           setTimeout(() => setCopiedId(false), 2000);
                         }}
-                        className="text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
+                        className="text-xs font-semibold text-[#4f47e6] dark:text-violet-400 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white dark:bg-slate-800 shadow-2xs border border-violet-200 dark:border-violet-800"
                       >
                         {copiedId ? (
                           <>

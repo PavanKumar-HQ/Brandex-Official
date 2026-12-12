@@ -66,7 +66,7 @@ export const CommunityGuidelinesPage: React.FC = () => {
         </div>
 
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-3 shadow-sm">
-          <div className="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 border border-violet-100 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-violet-50 text-[#4f47e6] border border-violet-100 flex items-center justify-center">
             <Users className="w-6 h-6" />
           </div>
           <h3 className="font-display font-bold text-lg text-slate-900">

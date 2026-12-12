@@ -57,12 +57,12 @@ export default function ServicesPreview() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest text-[#475fd1] uppercase mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest text-[#4f47e6] uppercase mb-3 shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
             Capabilities &amp; Services
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-3 leading-[1.15] tracking-tight">
-            Everything you need to <span className="text-[#475fd1]">go digital</span>
+            Everything you need to <span className="text-[#4f47e6]">go digital</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
             From concept to launch, we handle every aspect of your digital transformation.
@@ -103,7 +103,7 @@ export default function ServicesPreview() {
 
                     {/* Sleek Action Button matching Brandex-Official */}
                     <div className="relative z-10 mt-6 pt-3 border-t border-slate-200/80">
-                      <div className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 group-hover:bg-[#475fd1] text-slate-800 group-hover:text-white border border-slate-200 group-hover:border-[#475fd1] text-xs font-bold tracking-wide transition-all duration-200 shadow-2xs">
+                      <div className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 group-hover:bg-[#4f47e6] text-slate-800 group-hover:text-white border border-slate-200 group-hover:border-[#4f47e6] text-xs font-bold tracking-wide transition-all duration-200 shadow-2xs">
                         <span>Explore Capabilities</span>
                         <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
                       </div>
@@ -126,7 +126,7 @@ export default function ServicesPreview() {
           <Button
             asChild
             size="lg"
-            className="w-full sm:w-auto max-w-full rounded-full shadow-xs hover:shadow-md px-5 sm:px-8 py-3.5 sm:py-0 h-auto sm:h-12 bg-white text-slate-900 border-2 border-slate-200 hover:border-[#475fd1] hover:bg-[#475fd1] hover:text-white font-bold text-xs sm:text-sm transition-all duration-200 group whitespace-normal sm:whitespace-nowrap text-center"
+            className="w-full sm:w-auto max-w-full rounded-full shadow-xs hover:shadow-md px-5 sm:px-8 py-3.5 sm:py-0 h-auto sm:h-12 bg-white text-slate-900 border-2 border-slate-200 hover:border-[#4f47e6] hover:bg-[#4f47e6] hover:text-white font-bold text-xs sm:text-sm transition-all duration-200 group whitespace-normal sm:whitespace-nowrap text-center"
           >
             <Link to="/services" className="inline-flex items-center justify-center gap-2">
               <span className="text-center">View All Engineering Services &amp; Specifications</span>

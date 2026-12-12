@@ -59,7 +59,7 @@ export const EducationPage: React.FC = () => {
       outcomes: ['Production Architecture', 'Zero-Trust Hardening', 'System Concurrency'],
       ctaText: 'View Professional Courses',
       accentBg: 'bg-violet-50/70 border-violet-100',
-      badgeBg: 'bg-violet-600 text-white',
+      badgeBg: 'bg-[#4f47e6] text-white',
       linkTo: '/training',
     },
     {

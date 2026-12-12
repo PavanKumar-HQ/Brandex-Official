@@ -64,17 +64,17 @@ export default function CaseStudiesPreview() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#475fd1] mb-1.5">
+            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#4f47e6] mb-1.5">
               Case Studies &amp; Products
             </p>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
-              Results that speak for <span className="text-[#475fd1]">themselves</span>
+              Results that speak for <span className="text-[#4f47e6]">themselves</span>
             </h2>
           </div>
 
           <Link
             to="/case-studies"
-            className="inline-flex items-center gap-2 self-start md:self-end shrink-0 text-xs sm:text-sm font-semibold text-slate-900 hover:text-[#475fd1] border border-slate-200 hover:border-[#475fd1]/40 bg-slate-50/60 hover:bg-white px-4 py-2 rounded-full transition-colors"
+            className="inline-flex items-center gap-2 self-start md:self-end shrink-0 text-xs sm:text-sm font-semibold text-slate-900 hover:text-[#4f47e6] border border-slate-200 hover:border-[#4f47e6]/40 bg-slate-50/60 hover:bg-white px-4 py-2 rounded-full transition-colors"
           >
             <span>View All Work</span>
             <ArrowRight size={14} />
@@ -93,7 +93,7 @@ export default function CaseStudiesPreview() {
                 aria-pressed={selected}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                   selected
-                    ? "bg-[#475fd1] text-white border-[#475fd1] shadow-xs"
+                    ? "bg-[#4f47e6] text-white border-[#4f47e6] shadow-xs"
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
                 }`}
               >
@@ -120,14 +120,14 @@ export default function CaseStudiesPreview() {
                   aria-pressed={selected}
                   className={`group text-left w-full px-4 py-3 rounded-xl border transition-all duration-150 flex items-center gap-3 cursor-pointer ${
                     selected
-                      ? "bg-[#475fd1]/[0.06] border-[#475fd1] shadow-2xs"
+                      ? "bg-[#4f47e6]/[0.06] border-[#4f47e6] shadow-2xs"
                       : "bg-white border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/70"
                   }`}
                 >
                   <span
                     className={`font-mono text-xs font-bold tabular-nums shrink-0 w-6 h-6 rounded-md flex items-center justify-center transition-colors ${
                       selected
-                        ? "bg-[#475fd1] text-white"
+                        ? "bg-[#4f47e6] text-white"
                         : "bg-slate-100 text-slate-500 group-hover:text-slate-800"
                     }`}
                   >
@@ -136,7 +136,7 @@ export default function CaseStudiesPreview() {
                   <div className="min-w-0 flex-1">
                     <span
                       className={`font-display text-sm font-bold block truncate transition-colors ${
-                        selected ? "text-[#475fd1]" : "text-slate-800 group-hover:text-slate-950"
+                        selected ? "text-[#4f47e6]" : "text-slate-800 group-hover:text-slate-950"
                       }`}
                     >
                       {cs.title}
@@ -149,7 +149,7 @@ export default function CaseStudiesPreview() {
                     size={16}
                     className={`shrink-0 transition-all ${
                       selected
-                        ? "text-[#475fd1] translate-x-0.5"
+                        ? "text-[#4f47e6] translate-x-0.5"
                         : "text-slate-300 group-hover:text-slate-500"
                     }`}
                   />
@@ -177,7 +177,7 @@ export default function CaseStudiesPreview() {
                 {/* Details */}
                 <div className="p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#475fd1] bg-[#475fd1]/8 px-2.5 py-0.5 rounded-md">
+                    <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#4f47e6] bg-[#4f47e6]/8 px-2.5 py-0.5 rounded-md">
                       {activeProject.category}
                     </span>
                     {activeProject.result && (
@@ -208,7 +208,7 @@ export default function CaseStudiesPreview() {
 
                     <Link
                       to={targetUrl}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#475fd1] hover:text-[#374bb3] shrink-0 group"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#4f47e6] hover:text-[#4338ca] shrink-0 group"
                     >
                       <span>{isProduct ? "View Product & Pricing" : "View Case Study"}</span>
                       <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

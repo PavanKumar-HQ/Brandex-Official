@@ -15,14 +15,14 @@ export default function CTABanner() {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Badge */}
-          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[#475fd1] text-xs font-mono font-semibold tracking-widest uppercase mb-6 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#475fd1] animate-pulse" />
+          <div className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[#4f47e6] text-xs font-mono font-semibold tracking-widest uppercase mb-6 shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4f47e6] animate-pulse" />
             <span>Get in Touch</span>
           </div>
 
           {/* Heading */}
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 mb-5 leading-[1.08] tracking-tight max-w-4xl mx-auto">
-            Ready to build something <span className="text-[#475fd1]">great together</span>?
+            Ready to build something <span className="text-[#4f47e6]">great together</span>?
           </h2>
 
           {/* Subtext */}

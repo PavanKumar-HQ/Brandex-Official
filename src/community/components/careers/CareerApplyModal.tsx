@@ -139,7 +139,7 @@ export const CareerApplyModal: React.FC<CareerApplyModalProps> = ({ isOpen, onCl
                 <NavLink
                   to={`/status?id=${createdRef}`}
                   onClick={onClose}
-                  className="flex-1 py-3 px-4 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
+                  className="flex-1 py-3 px-4 rounded-xl bg-[#4f47e6] hover:bg-[#4338ca] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
                 >
                   <span>Track Status Live</span>
                   <ArrowRight className="w-4 h-4" />

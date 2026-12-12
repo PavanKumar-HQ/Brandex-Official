@@ -95,7 +95,7 @@ export const BrandAmbassadorPage: React.FC = () => {
         </div>
 
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3 hover:border-indigo-300 transition-all">
-          <div className="w-12 h-12 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-xl bg-violet-100 text-[#4f47e6] flex items-center justify-center font-bold">
             <Users className="w-6 h-6" />
           </div>
           <h3 className="font-display font-bold text-lg text-slate-900">Direct Founder Mentorship</h3>
@@ -152,7 +152,7 @@ export const BrandAmbassadorPage: React.FC = () => {
                     setCopiedId(true);
                     setTimeout(() => setCopiedId(false), 2000);
                   }}
-                  className="text-xs font-semibold text-violet-600 hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white shadow-2xs border border-violet-200"
+                  className="text-xs font-semibold text-[#4f47e6] hover:text-violet-800 flex items-center gap-1 transition-colors px-2 py-1 rounded-md bg-white shadow-2xs border border-violet-200"
                 >
                   {copiedId ? (
                     <>
@@ -183,7 +183,7 @@ export const BrandAmbassadorPage: React.FC = () => {
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <NavLink
                 to={`/status?id=${referenceId}`}
-                className="btn-primary text-xs px-6 py-3 bg-violet-600 text-white rounded-xl shadow-sm hover:bg-violet-700 transition-colors font-bold"
+                className="btn-primary text-xs px-6 py-3 bg-[#4f47e6] text-white rounded-xl shadow-sm hover:bg-[#4338ca] transition-colors font-bold"
               >
                 <span>Track Application Status</span>
               </NavLink>
