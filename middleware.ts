@@ -1,4 +1,4 @@
-import { isKnownRoute, getMarkdownForRoute, get404Markdown } from "./src/lib/agentContent";
+import { isKnownRoute, getMarkdownForRoute, get404Markdown } from "./src/lib/agentContent.js";
 
 export const config = {
   matcher: [
